@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800;900&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Screen 1: Intro Heart -->
+    <div class="screen active" id="introScreen">
+        <div class="intro-container">
+            <div class="heart-word-art">
+                <div class="heart-shape">
+                    <span>love</span><span>you</span><span>forever</span><span>always</span>
+                    <span>mine</span><span>heart</span><span>soul</span><span>kiss</span>
+                    <span>dream</span><span>hope</span><span>joy</span><span>us</span>
+                    <span>together</span><span>smile</span><span>adore</span><span>cherish</span>
+                    <span>love</span><span>you</span><span>forever</span><span>always</span>
+                    <span>mine</span><span>heart</span><span>soul</span><span>kiss</span>
+                </div>
+            </div>
+            <div class="intro-card">
+                <p>I made something for you...</p>
+                <button class="btn-start" onclick="showScreen('questionScreen')">Open 💌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 2: Question (First NO response) -->
+    <div class="screen" id="questionScreen">
+        <div class="pink-panel">
+            <div class="character-drawing">
+                <img src="https://media.tenor.com/H9A_j5jAvrsAAAAM/rosycheeks-mochi-peach-cat.gif" alt="cute character" class="character-gif">
+            </div>
+            <p class="question-text">Do you love me?</p>
+            <div class="btn-row-yesno">
+                <button class="btn-yes" onclick="showScreen('memoriesScreen')">YES</button>
+                <button class="btn-no-small" onclick="showScreen('noScreen1')">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 3: First NO response -->
+    <div class="screen" id="noScreen1">
+        <div class="pink-panel">
+            <div class="character-drawing">
+                <img src="https://media.tenor.com/lVAgP7fh-WgAAAAM/fly-couple.gif" alt="sad character" class="character-gif">
+            </div>
+            <p class="question-text">nah that's not right...</p>
+            <div class="btn-row-yesno">
+                <button class="btn-yes" onclick="showScreen('memoriesScreen')">YES</button>
+                <button class="btn-no-small" onclick="showScreen('lastChanceScreen')">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 4: Last Chance -->
+    <div class="screen" id="lastChanceScreen">
+        <div class="pink-panel">
+            <div class="character-drawing">
+                <img src="https://media.tenor.com/0YURAmCQm98AAAAM/gn-peach-cat.gif" alt="pleading character" class="character-gif">
+            </div>
+            <p class="question-text">okay last chance...</p>
+            <button class="btn-yes-giant" onclick="showScreen('memoriesScreen')">YES</button>
+        </div>
+    </div>
+
+    <!-- Screen 5: Captured Memories -->
+    <div class="screen" id="memoriesScreen">
+        <div class="pink-panel memories-panel">
+            <div class="polaroid-gallery">
+                <div class="polaroid left-1" style="transform: rotate(-5deg);">
+                    <div class="polaroid-img"></div>
+                    <p class="polaroid-caption">memories with you</p>
+                </div>
+                <div class="polaroid left-2" style="transform: rotate(3deg);">
+                    <div class="polaroid-img"></div>
+                    <p class="polaroid-caption">our adventures</p>
+                </div>
+                <div class="center-strip">
+                    <div class="strip-photo"></div>
+                    <div class="strip-photo"></div>
+                    <div class="strip-photo"></div>
+                    <div class="strip-photo"></div>
+                </div>
+                <div class="polaroid right-1" style="transform: rotate(4deg);">
+                    <div class="polaroid-img"></div>
+                    <p class="polaroid-caption">me in france</p>
+                </div>
+                <div class="polaroid right-2" style="transform: rotate(-3deg);">
+                    <div class="polaroid-img"></div>
+                    <p class="polaroid-caption">us together</p>
+                </div>
+            </div>
+            <h2 class="memories-heading">Captured memories</h2>
+            <button class="btn-next" onclick="showScreen('songScreen')">Next →</button>
+        </div>
+    </div>
+
+    <!-- Screen 6: Song -->
+    <div class="screen" id="songScreen">
+        <div class="pink-panel song-panel">
+            <h2 class="song-heading">A song that reminds me of us</h2>
+            <div class="music-container">
+                <div class="vinyl-record">
+                    <div class="vinyl-groove"></div>
+                    <div class="vinyl-label"></div>
+                    <div class="vinyl-hole"></div>
+                </div>
+                <div class="album-card">
+                    <div class="album-art">
+                        <div class="album-sunset"></div>
+                        <p class="album-title">RISK IT ALL</p>
+                        <p class="album-artist">BRUNO MARS</p>
+                    </div>
+                    <div class="player-controls">
+                        <span class="control-dot"></span>
+                        <button class="play-btn" onclick="togglePlay()">▶</button>
+                        <span class="control-dot"></span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-next" onclick="showScreen('giftsScreen')">Next →</button>
+        </div>
+    </div>
+
+    <!-- Screen 7: Gifts -->
+    <div class="screen" id="giftsScreen">
+        <div class="pink-panel gifts-panel">
+            <h2 class="gifts-heading">I knew you'd say yes 💕</h2>
+            <div class="character-drawing">
+                <img src="https://media.tenor.com/bn21EoK5KJkAAAAM/peachcat-peachcat-and-goma.gif" alt="happy character" class="character-gif">
+            </div>
+            <div class="gift-tiles">
+                <div class="gift-tile" onclick="openGift(1)">
+                    <div class="gift-icon">🎁</div>
+                    <p class="gift-label">GIFT 1</p>
+                </div>
+                <div class="gift-tile" onclick="openGift(2)">
+                    <div class="gift-icon">🎀</div>
+                    <p class="gift-label">GIFT 2</p>
+                </div>
+                <div class="gift-tile" onclick="openGift(3)">
+                    <div class="gift-icon">💝</div>
+                    <p class="gift-label">GIFT 3</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen 8: Gift Reveal -->
+    <div class="screen" id="giftRevealScreen">
+        <div class="pink-panel">
+            <h2 class="gifts-heading">Your surprise! 🎉</h2>
+            <div class="character-drawing">
+                <img src="https://media.tenor.com/il0QdoWybLsAAAAM/yaseen1.gif" alt="celebration" class="character-gif">
+            </div>
+            <p class="gift-message" id="giftMessage">You are my greatest gift!</p>
+            <button class="btn-next" onclick="showScreen('letterScreen')">Read my letter →</button>
+        </div>
+    </div>
+
+    <!-- Screen 9: Love Letter -->
+    <div class="screen" id="letterScreen">
+        <div class="letter-panel">
+            <div class="lipstick-decor lip-1">💋</div>
+            <div class="lipstick-decor lip-2">💋</div>
+            <div class="lipstick-decor lip-3">💋</div>
+            <div class="lipstick-decor lip-4">💋</div>
+            <div class="lipstick-decor lip-5">💋</div>
+            <div class="lipstick-decor lip-6">💋</div>
+            <div class="letter-card">
+                <h3 class="letter-greeting">Dear Love,</h3>
+                <p class="letter-body">
+                    Today is all about you, and I just want you to know how grateful I am to have you in my life. From the moment you came into my world, everything felt warmer, kinder, and more meaningful. You make ordinary moments feel special just by being you. No matter where life takes us, you will always be my favorite place to be. Loving you is the easiest and most beautiful thing I know.
+                </p>
+                <p class="letter-body">
+                    Being with you feels like home. In the quiet moments and the loud ones, in laughter and in silence, I find comfort in you. You make me feel understood, supported, and deeply loved, and that is something I will never take for granted.
+                </p>
+                <p class="letter-body">
+                    And no matter what life brings our way, I know one thing will always stay the same — the way my heart feels when I'm with you. It's in the little moments, the quiet ones, the ones no one else sees, where I realize how lucky I am to love you. You are not just part of my life... you are the best part of it.
+                </p>
+                <p class="letter-signature">Forever yours,<br><span class="signature-name">Elizabeth</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
